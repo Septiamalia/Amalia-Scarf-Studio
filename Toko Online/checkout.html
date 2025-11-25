@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Amalia Scarf Studio</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- STYLE -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <section class="checkout-wrapper">
+
+    <h2>Detail Pesanan</h2>
+    <p class="checkout-desc">
+      Pilih warna, lihat harga, tentukan jumlah, lalu checkout via WhatsApp.
+    </p>
+
+    <form id="checkoutForm">
+
+      <!-- Produk -->
+      <div class="checkout-field">
+        <label>Nama Produk</label>
+        <input type="text" id="productName" readonly>
+      </div>
+
+      <div class="checkout-row">
+        <div class="half checkout-field">
+          <label>Kode Produk</label>
+          <input type="text" id="productCode" readonly>
+        </div>
+
+        <div class="half checkout-field">
+          <label>Warna</label>
+          <select id="colorSelect">
+            <option value="">Pilih warna</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Harga + Qty -->
+      <div class="checkout-row">
+        <div class="half checkout-field">
+          <label>Price</label>
+          <div class="price-box">Rp <span id="priceDisplay">0</span></div>
+        </div>
+
+        <div class="half checkout-field">
+          <label>Quantity</label>
+          <input type="number" id="quantityInput" value="1" min="1">
+        </div>
+      </div>
+
+      <div class="checkout-field">
+        <label>Total</label>
+        <div class="price-box">Rp <span id="totalDisplay">0</span></div>
+      </div>
+
+      <!-- Data Pemesan -->
+      <div class="checkout-field">
+        <label>Nama Lengkap</label>
+        <input type="text" id="customerName" placeholder="Nama penerima">
+      </div>
+
+      <div class="checkout-field">
+        <label>Alamat Lengkap</label>
+        <textarea id="address" rows="3" placeholder="Nama jalan, nomor rumah, kecamatan, kota, kode pos"></textarea>
+      </div>
+
+      <div class="checkout-field">
+        <label>No. WhatsApp</label>
+        <input type="tel" id="whatsappNumber" placeholder="08xxxxxxxxxx">
+      </div>
+
+      <button type="button" id="waButton" class="btn-checkout">
+        Checkout via WhatsApp ❀
+      </button>
+
+    </form>
+
+  </section>
+
+  <script>
+    // Ambil kode produk dari URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productParam = urlParams.get("product");
+
+    // Pasang di input
+    document.getElementById("productCode").value = productParam;
+
+    /* ===========================================================
+        DATABASE PRODUK — 30 PRODUK BOLEH DIMASUKKAN DI SINI
+       =========================================================== */
+    const productData = {
+      "QP13": {
+        name: "Pashmina Kaos Oval",
+        colors: {
+          "Grey": 35000,
+          "Milo": 36000,
+          "Black": 35000,
+          "Choco": 37000
+        }
+      },
+
+      "KJ05": {
+        name: "Pashmina Shawl Arabian",
+        colors: {
+          "Chesnut": 38000,
+          "Cream": 38000,
+          "Latte": 39500
+        }
+      },
+
+      "YR02": {
+        name: "Pashmina Kaos Rayon",
+        colors: {
+          "Navy": 32000,
+          "Black": 32000,
+          "Dusty": 33000,
+          "Olive": 34000
+        }
+      },
+
+      "TR11": {
+        name: "Pashmina Ceruty Babydoll",
+        colors: {
+          "Latte": 30000,
+          "Hazelnut": 30500,
+          "Cream": 31000,
+          "Rose": 31500
+        }
+      }
+
+      /* =============================
+          TAMBAHKAN PRODUK KE-5 → KE-30 DI SINI
+          Format:
+          "CODE": {
+             name: "Nama Produk",
+             colors: { "warna": harga }
+          }
+         ============================= */
+    };
+
+    /* =======================================================
+        LOAD PRODUK BERDASARKAN KODE DI URL
+       ======================================================= */
+    if (productData[productParam]) {
+
+      const product = productData[productParam];
+
+      document.getElementById("productName").value = product.name;
+
+      const colorSelect = document.getElementById("colorSelect");
+
+      // Isi dropdown warna
+      Object.keys(product.colors).forEach(color => {
+        const opt = document.createElement("option");
+        opt.value = color;
+        opt.textContent = color;
+        colorSelect.appendChild(opt);
+      });
+
+      const qtyInput = document.getElementById("quantityInput");
+      const priceDisplay = document.getElementById("priceDisplay");
+      const totalDisplay = document.getElementById("totalDisplay");
+
+      // Update total
+      function updateTotal() {
+        const selectedColor = colorSelect.value;
+        if (selectedColor) {
+          const price = product.colors[selectedColor];
+          priceDisplay.innerText = price.toLocaleString();
+          const qty = parseInt(qtyInput.value) || 1;
+          totalDisplay.innerText = (price * qty).toLocaleString();
+        }
+      }
+
+      colorSelect.addEventListener("change", updateTotal);
+      qtyInput.addEventListener("input", updateTotal);
+    }
+
+    /* =======================================================
+        TOMBOL WHATSAPP
+       ======================================================= */
+    document.getElementById("waButton").addEventListener("click", () => {
+      const name = document.getElementById("customerName").value;
+      const addr = document.getElementById("address").value;
+      const phone = document.getElementById("whatsappNumber").value;
+
+      const color = document.getElementById("colorSelect").value;
+      const qty = document.getElementById("quantityInput").value;
+      const total = document.getElementById("totalDisplay").innerText;
+
+      const msg =
+`Halo! Saya ingin order:
+
+Produk: ${document.getElementById("productName").value}
+Kode: ${productParam}
+Warna: ${color}
+Jumlah: ${qty}
+Total: Rp ${total}
+
+Nama: ${name}
+Alamat: ${addr}
+No WA: ${phone}
+
+Terima kasih!`;
+
+      window.open(`https://wa.me/62${phone}?text=${encodeURIComponent(msg)}`);
+    });
+  </script>
+
+</body>
+</html>

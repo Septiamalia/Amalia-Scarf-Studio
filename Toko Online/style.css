@@ -1,0 +1,566 @@
+:root {
+  --bg-body: #e6d8d6;
+  --bg-card: #f4e7e4;
+  --bg-section: #6d4b4b;
+  --bg-section-light: #dcc7c4;
+  --text-main: #4a3a3a;
+  --text-light: #fff9f3;
+  --btn-dark: #6c3b34;
+  --btn-dark-hover: #5a322c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  background: var(--bg-body);
+  color: var(--text-main);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* LAYOUT */
+.layout {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: #f7f1ee;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  background: #f3ddd5;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sidebar-nav a {
+  font-size: 17px;
+  color: #6a7075;
+  transition: 0.2s ease;
+}
+
+.sidebar-nav a.active,
+.sidebar-nav a:hover {
+  color: #302a2a;
+  transform: translateX(2px);
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  font-size: 12px;
+  color: #9c8f8b;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP BAR */
+.top-bar {
+  height: 80px;
+  background: var(--bg-section);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 32px;
+}
+
+.search-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #f3e2db;
+  position: relative;
+}
+
+.search-circle::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid #f3e2db;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+}
+
+.search-circle::after {
+  content: "";
+  width: 10px;
+  height: 2px;
+  background: #f3e2db;
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  transform: rotate(40deg);
+  border-radius: 4px;
+}
+
+/* HEADER TITLE (KATALOG) */
+.section-title-bar {
+  width: 100%;
+  height: 200px;
+  background: url("headerhijab.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding-left: 40px;
+  color: white;
+  position: relative;
+}
+
+.section-title-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(70, 40, 40, 0.45);
+}
+
+.section-title-bar h2 {
+  position: relative;
+  z-index: 2;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+}
+
+/* KATALOG GRID */
+.section {
+  padding: 40px 32px 60px;
+}
+
+.section-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* PRODUCT CARD KATALOG */
+.product-card {
+  background: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+  transition: 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 11px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== SLIDER IMAGE DI KATALOG ===== */
+.product-image {
+  width: 100%;
+  height: 260px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image img.product-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.product-image img.product-slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* DOTS SLIDER */
+.dot-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 0 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c5b1ad;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.dot.dot--active {
+  background: #c45b7f;
+  transform: scale(1.15);
+}
+
+/* TOMBOL PREV/NEXT SLIDER */
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+}
+
+.slide-btn:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.slide-prev {
+  left: 8px;
+}
+
+.slide-next {
+  right: 8px;
+}
+
+/* BODY CARD KATALOG */
+.product-body {
+  padding: 10px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-name {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.product-meta {
+  font-size: 13px;
+  color: #756766;
+  margin-top: 4px;
+}
+
+.product-meta span {
+  display: block;
+}
+
+/* BUTTON KATALOG */
+.product-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-main {
+  background: var(--btn-dark);
+  color: #ffeaf2;
+  padding: 10px 22px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  transition: 0.15s ease;
+}
+
+.btn-main:hover {
+  background: var(--btn-dark-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 9px 22px rgba(0,0,0,0.25);
+}
+
+.color-name {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5b4a48;
+  margin-top: 6px;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+/* ================================
+   CHECKOUT CONTAINER STYLE
+================================ */
+.checkout-wrapper {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.checkout-wrapper h2 {
+  font-family: "Playfair Display", serif;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.checkout-wrapper p.checkout-desc {
+  color: #6b6b6b;
+  margin-bottom: 25px;
+}
+
+.checkout-field {
+  margin-bottom: 18px;
+}
+
+.checkout-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.checkout-field input,
+.checkout-field select,
+.checkout-field textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  font-size: 15px;
+}
+
+.checkout-row {
+  display: flex;
+  gap: 15px;
+}
+
+.checkout-row .half {
+  flex: 1;
+}
+
+.price-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.btn-checkout {
+  width: 100%;
+  background: #5b2e2e;
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+
+.btn-checkout:hover {
+  background: #4a2323;
+}
+
+/* ================================
+   BERANDA – HERO & TOP SELLER
+================================ */
+
+/* Banner hero full width (di luar .layout) */
+.hero-image {
+  width: 100%;
+}
+
+.hero-image img {
+  width: 100%;
+  max-height: 260px;   /* tinggi banner */
+  object-fit: cover;
+  display: block;
+}
+
+/* Strip coklat khusus judul Our Top Seller */
+.top-seller-header {
+  background: var(--bg-section);
+  padding: 40px 0 20px;
+}
+
+.top-seller-header h2 {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  color: var(--text-light);
+}
+
+/* Section Our Top Seller Product (area foto, pink) */
+.hero-gallery {
+  padding: 32px 32px 40px;
+  background: var(--bg-section-light);  
+}
+
+.hero-gallery-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.product-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 14px;
+}
+
+.product-card-large img {
+  width: 100%;
+  max-width: 260px;   /* ukuran foto top seller */
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* BAR COKLAT KONTAK WA DI BAWAH */
+.wa-contact-bar {
+  background: var(--bg-section);
+  padding: 18px 0;
+}
+
+.wa-contact-text {
+  text-align: center;
+  font-size: 16px;
+  color: #fff0e8;
+}
+
+.wa-contact-text a {
+  color: #fff3db;
+  font-weight: 600;
+}
+
+/* Testimoni di beranda */
+.testimoni {
+  padding: 32px;
+  background: #f4e7e4;
+}
+
+.testimoni-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.testimoni-inner h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.testimoni-inner p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #5c4a47;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 1024px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-row {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    height: auto;
+    gap: 24px;
+    padding: 14px 20px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .hero-gallery,
+  .section {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title-bar h2 {
+    font-size: 28px;
+  }
+
+  .top-seller-header h2 {
+    font-size: 28px;
+  }
+}
